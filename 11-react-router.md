@@ -14,7 +14,7 @@ Sem uma estratégia de navegação, a lógica para alternar entre telas pode fic
 
 React Router é uma biblioteca de roteamento bastante utilizada no ecossistema React. Ela oferece recursos para associar URLs a componentes e navegar entre páginas.
 
-A configuração exata depende da versão e do modo de utilização da biblioteca. Por isso, exemplos devem ser conferidos com a documentação da versão adotada no curso.
+A configuração exata depende da versão e do modo de utilização da biblioteca. Por isso, exemplos devem ser conferidos com a documentação da versão adotada no projeto ou disciplina.
 
 ## 3. Conceitos fundamentais
 
@@ -31,12 +31,12 @@ Imagine um catálogo chamado React Lab. Ele pode ter os caminhos:
 
 | Caminho | Conteúdo |
 |---|---|
-| / | Página inicial |
-| /conceitos | Lista de conceitos |
-| /conceitos/jsx | Detalhes sobre JSX |
-| /sobre | Informações sobre o projeto |
+| `/` | Página inicial |
+| `/conceitos` | Lista de conceitos |
+| `/conceitos/jsx` | Detalhes sobre JSX |
+| `/sobre` | Informações sobre o projeto |
 
-A rota de detalhes pode usar um parâmetro, por exemplo /conceitos/:id, para representar diferentes conceitos com a mesma estrutura de página.
+A rota de detalhes pode usar um parâmetro, por exemplo `/conceitos/:id`, para representar diferentes conceitos com a mesma estrutura de página.
 
 ## 5. Navegação sem recarga completa
 
@@ -85,10 +85,10 @@ React Router ajuda a organizar a navegação entre telas e a associar URLs a com
 
 ## Exemplos adicionais de código
 
-Os exemplos usam a API declarativa comum de `react-router-dom`. Confira a documentação correspondente à versão instalada no projeto de demonstração.
+Os exemplos usam a API declarativa do React Router (`BrowserRouter`, `Routes`, `Route`, `Link` e `useParams`). No React Router v7, os componentes podem ser importados de `react-router` (ou de `react-router-dom` em versões anteriores e configurações compatíveis). Confira a documentação correspondente à versão instalada no projeto de demonstração.
 
 ### Exemplo 1 — Configurar rotas básicas
-~~~jsx
+```jsx
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 function Inicio() {
@@ -109,10 +109,10 @@ function App() {
     </BrowserRouter>
   );
 }
-~~~
+```
 
-### Exemplo 2 — Navegar usando Link
-~~~jsx
+### Exemplo 2 — Navegar usando `Link`
+```jsx
 import { Link } from "react-router-dom";
 
 function MenuPrincipal() {
@@ -124,10 +124,10 @@ function MenuPrincipal() {
     </nav>
   );
 }
-~~~
+```
 
 ### Exemplo 3 — Ler um parâmetro da rota
-~~~jsx
+```jsx
 import { useParams } from "react-router-dom";
 
 function DetalheConceito() {
@@ -138,4 +138,4 @@ function DetalheConceito() {
 
 // Dentro de <Routes>:
 // <Route path="/conceitos/:id" element={<DetalheConceito />} />
-~~~
+```

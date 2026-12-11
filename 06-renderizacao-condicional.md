@@ -14,7 +14,7 @@ Como JSX permite expressões JavaScript, podemos aproveitar operadores e condiç
 
 Quando a condição define partes substancialmente diferentes da interface, uma instrução `if` antes do `return` pode deixar o componente mais legível.
 
-~~~jsx
+```jsx
 function MensagemAcesso({ autenticado }) {
   if (autenticado) {
     return <p>Bem-vindo de volta!</p>;
@@ -22,7 +22,7 @@ function MensagemAcesso({ autenticado }) {
 
   return <p>Entre para continuar.</p>;
 }
-~~~
+```
 
 A função retorna uma interface diferente de acordo com o valor recebido por prop.
 
@@ -30,7 +30,7 @@ A função retorna uma interface diferente de acordo com o valor recebido por pr
 
 O operador ternário é útil quando queremos escolher entre duas expressões dentro do JSX.
 
-~~~jsx
+```jsx
 function Status({ disponivel }) {
   return (
     <p>
@@ -38,7 +38,7 @@ function Status({ disponivel }) {
     </p>
   );
 }
-~~~
+```
 
 Use-o para condições simples. Ternários aninhados podem dificultar a leitura e normalmente merecem ser substituídos por condições mais explícitas.
 
@@ -46,7 +46,7 @@ Use-o para condições simples. Ternários aninhados podem dificultar a leitura 
 
 O operador `&&` pode renderizar um elemento somente quando uma condição for verdadeira.
 
-~~~jsx
+```jsx
 function Aviso({ temErro }) {
   return (
     <section>
@@ -54,7 +54,7 @@ function Aviso({ temErro }) {
     </section>
   );
 }
-~~~
+```
 
 Atenção: se a condição à esquerda for um número como `0`, o JavaScript pode renderizar esse zero. Quando a condição depende de um número, faça uma comparação explícita, como `quantidade > 0 && ...`.
 
@@ -95,7 +95,7 @@ A renderização condicional permite adaptar a interface aos dados, ao estado e 
 ## Exemplos adicionais de código
 
 ### Exemplo 1 — Retorno antecipado
-~~~jsx
+```jsx
 function PainelUsuario({ usuario }) {
   if (!usuario) {
     return <p>Faça login para continuar.</p>;
@@ -103,10 +103,10 @@ function PainelUsuario({ usuario }) {
 
   return <p>Olá, {usuario.nome}!</p>;
 }
-~~~
+```
 
 ### Exemplo 2 — Ternário para alternar mensagens
-~~~jsx
+```jsx
 function ResultadoBusca({ carregando }) {
   return (
     <div>
@@ -114,10 +114,10 @@ function ResultadoBusca({ carregando }) {
     </div>
   );
 }
-~~~
+```
 
 ### Exemplo 3 — Mostrar uma lista vazia
-~~~jsx
+```jsx
 function ListaResultados({ resultados }) {
   if (resultados.length === 0) {
     return <p>Nenhum resultado encontrado.</p>;
@@ -131,4 +131,4 @@ function ListaResultados({ resultados }) {
     </ul>
   );
 }
-~~~
+```

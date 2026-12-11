@@ -20,11 +20,11 @@ Uma aplicação React pode consumir uma API para buscar produtos, usuários, pub
 
 As respostas JSON são comuns, mas uma API também pode devolver outros formatos.
 
-## 3. A função fetch
+## 3. A função `fetch`
 
-A função fetch disponibilizada pelo navegador permite realizar requisições HTTP. Como a comunicação ocorre de forma assíncrona, o código precisa aguardar a resposta e tratar possíveis falhas.
+A função `fetch` disponibilizada pelo navegador permite realizar requisições HTTP. Como a comunicação ocorre de forma assíncrona, o código precisa aguardar a resposta e tratar possíveis falhas.
 
-~~~jsx
+```jsx
 const resposta = await fetch("https://api.exemplo.com/conceitos");
 
 if (!resposta.ok) {
@@ -32,9 +32,9 @@ if (!resposta.ok) {
 }
 
 const dados = await resposta.json();
-~~~
+```
 
-O exemplo é ilustrativo: o endereço precisa ser substituído por uma API real e acessível. Também é importante verificar o status HTTP; fetch não rejeita automaticamente a Promise para todos os códigos de erro HTTP, como 404 ou 500.
+O exemplo é ilustrativo: o endereço precisa ser substituído por uma API real e acessível. Também é importante verificar o status HTTP; `fetch` não rejeita automaticamente a `Promise` para todos os códigos de erro HTTP, como 404 ou 500.
 
 ## 4. Estados da interface
 
@@ -54,7 +54,7 @@ Uma consulta pode ser iniciada por um efeito quando a necessidade é sincronizar
 
 ## 6. Cuidados importantes
 
-- Verifique response.ok e trate erros de rede.
+- Verifique `response.ok` e trate erros de rede.
 - Considere tempo de espera, cancelamento e respostas que chegam fora de ordem.
 - Não exponha chaves secretas ou credenciais privadas no código enviado ao navegador.
 - Respeite limites de uso, autenticação e políticas da API.
@@ -83,7 +83,7 @@ O consumo de APIs permite que uma interface React trabalhe com dados externos. P
 ## Para refletir
 
 1. Qual é o papel de uma API em uma aplicação web?
-2. Por que é importante verificar response.ok?
+2. Por que é importante verificar `response.ok`?
 3. Quais estados a interface deve representar durante uma consulta?
 4. O que é CORS?
 5. Por que credenciais secretas não devem ficar no código do navegador?
@@ -98,8 +98,8 @@ O consumo de APIs permite que uma interface React trabalhe com dados externos. P
 
 Os exemplos usam o endpoint público `https://jsonplaceholder.typicode.com` para fins didáticos. Verifique a disponibilidade do serviço antes da aula.
 
-### Exemplo 1 — Buscar dados com fetch
-~~~jsx
+### Exemplo 1 — Buscar dados com `fetch`
+```jsx
 async function buscarPublicacoes() {
   const resposta = await fetch("https://jsonplaceholder.typicode.com/posts");
 
@@ -109,10 +109,10 @@ async function buscarPublicacoes() {
 
   return resposta.json();
 }
-~~~
+```
 
 ### Exemplo 2 — Carregamento, erro e sucesso
-~~~jsx
+```jsx
 import { useEffect, useState } from "react";
 
 function ListaPublicacoes() {
@@ -147,10 +147,10 @@ function ListaPublicacoes() {
     </ul>
   );
 }
-~~~
+```
 
-### Exemplo 3 — Enviar dados com POST
-~~~jsx
+### Exemplo 3 — Enviar dados com `POST`
+```jsx
 async function criarPublicacao() {
   const resposta = await fetch("https://jsonplaceholder.typicode.com/posts", {
     method: "POST",
@@ -169,4 +169,4 @@ async function criarPublicacao() {
   const novaPublicacao = await resposta.json();
   return novaPublicacao;
 }
-~~~
+```

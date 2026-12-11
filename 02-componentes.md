@@ -8,11 +8,11 @@ Compreender o papel dos componentes, identificar responsabilidades em uma interf
 
 Um componente é uma unidade independente e reutilizável da interface. Em React, componentes são normalmente funções JavaScript que recebem entradas e retornam elementos React, frequentemente escritos em JSX.
 
-~~~jsx
+```jsx
 function Cabecalho() {
   return <header><h1>React Lab</h1></header>;
 }
-~~~
+```
 
 O componente descreve um cabeçalho que pode ser utilizado em outras partes da aplicação sem copiar sua marcação.
 
@@ -26,7 +26,7 @@ A divisão em componentes ajuda a separar responsabilidades, reutilizar estrutur
 
 Componentes com nomes iniciados por letra maiúscula são utilizados no JSX como elementos.
 
-~~~jsx
+```jsx
 function Cabecalho() {
   return <h1>Catálogo React</h1>;
 }
@@ -39,9 +39,9 @@ function App() {
     </main>
   );
 }
-~~~
+```
 
-App utiliza Cabecalho como parte de sua estrutura. Essa composição é um dos princípios centrais do React.
+`App` utiliza `Cabecalho` como parte de sua estrutura. Essa composição é um dos princípios centrais do React.
 
 ## 4. Árvore de componentes
 
@@ -49,13 +49,13 @@ A interface pode ser entendida como uma árvore: um componente principal contém
 
 Exemplo de um catálogo:
 
-- App
-  - Cabecalho
-  - BarraDePesquisa
-  - ListaDeConceitos
-    - CardConceito
-    - CardConceito
-  - Rodape
+- `App`
+  - `Cabecalho`
+  - `BarraDePesquisa`
+  - `ListaDeConceitos`
+    - `CardConceito`
+    - `CardConceito`
+  - `Rodape`
 
 Essa organização ajuda a compreender onde cada responsabilidade fica localizada e como os dados podem ser passados entre as partes.
 
@@ -100,14 +100,14 @@ Componentes são os blocos fundamentais de uma interface React. Eles permitem de
 ## Exemplos adicionais de código
 
 ### Exemplo 1 — Componente de rodapé
-~~~jsx
+```jsx
 function Rodape() {
   return <footer>React Lab — Material de estudo</footer>;
 }
-~~~
+```
 
 ### Exemplo 2 — Composição de componentes
-~~~jsx
+```jsx
 function App() {
   return (
     <main>
@@ -117,13 +117,13 @@ function App() {
     </main>
   );
 }
-~~~
+```
 
 ### Exemplo 3 — Componente com estrutura reutilizável
-~~~jsx
+```jsx
 function Secao({ children }) {
   return <section className="secao">{children}</section>;
 }
 
 // Uso: <Secao><p>Conteúdo da aula</p></Secao>
-~~~
+```

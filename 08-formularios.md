@@ -14,7 +14,7 @@ Em React, os formulários combinam elementos HTML com eventos e, quando necessá
 
 Um campo controlado é aquele cujo valor é definido pelo estado React. O evento de alteração atualiza esse estado, mantendo o valor exibido sincronizado com os dados do componente.
 
-~~~jsx
+```jsx
 import { useState } from "react";
 
 function CampoNome() {
@@ -30,20 +30,20 @@ function CampoNome() {
     </label>
   );
 }
-~~~
+```
 
-Nesse exemplo, value define o valor exibido e onChange informa ao React sobre as alterações feitas pela pessoa.
+Nesse exemplo, `value` define o valor exibido e `onChange` informa ao React sobre as alterações feitas pela pessoa.
 
 ## 3. Envio do formulário
 
-O evento onSubmit permite tratar o envio. Quando a aplicação pretende processar os dados sem a navegação padrão do navegador, é comum chamar event.preventDefault() no manipulador.
+O evento `onSubmit` permite tratar o envio. Quando a aplicação pretende processar os dados sem a navegação padrão do navegador, é comum chamar `event.preventDefault()` no manipulador.
 
-~~~jsx
+```jsx
 function aoEnviar(evento) {
   evento.preventDefault();
   // Processar os dados do formulário.
 }
-~~~
+```
 
 A lógica de envio pode validar os campos, apresentar mensagens e encaminhar os dados a um serviço.
 
@@ -51,7 +51,7 @@ A lógica de envio pode validar os campos, apresentar mensagens e encaminhar os 
 
 A validação pode ocorrer em diferentes camadas:
 
-- **HTML:** atributos como required, type="email" e minLength ajudam com validações básicas.
+- **HTML:** atributos como `required`, `type="email"` e `minLength` ajudam com validações básicas.
 - **Interface React:** permite apresentar mensagens específicas e orientar a pessoa.
 - **Servidor:** precisa validar os dados recebidos, pois as verificações no navegador podem ser contornadas.
 
@@ -59,17 +59,17 @@ A validação deve ser compreensível, indicar o problema e ajudar a corrigi-lo.
 
 ## 5. Acessibilidade
 
-Formulários acessíveis ajudam as pessoas a compreender e preencher os campos. Boas práticas incluem associar um label a cada campo, usar tipos de entrada adequados, informar erros por texto, preservar foco e ordem lógica de navegação e identificar claramente o botão de envio.
+Formulários acessíveis ajudam as pessoas a compreender e preencher os campos. Boas práticas incluem associar um `<label>` a cada campo, usar tipos de entrada adequados, informar erros por texto, preservar foco e ordem lógica de navegação e identificar claramente o botão de envio.
 
 ## 6. Campos controlados e não controlados
 
-Em campos controlados, o estado React define o valor do campo. Em campos não controlados, o próprio elemento do DOM mantém o valor e ele pode ser lido quando necessário, por exemplo por meio de uma referência ou da API FormData.
+Em campos controlados, o estado React define o valor do campo. Em campos não controlados, o próprio elemento do DOM mantém o valor e ele pode ser lido quando necessário, por exemplo por meio de uma referência ou da API `FormData`.
 
 As duas abordagens são válidas em contextos diferentes. A escolha depende da complexidade, da validação e de como os dados serão utilizados.
 
 ## 7. Erros comuns
 
-- Definir value sem implementar a atualização correspondente.
+- Definir `value` sem implementar a atualização correspondente.
 - Esquecer de tratar o envio e permitir uma navegação inesperada.
 - Não associar rótulos aos campos.
 - Validar apenas no cliente quando o dado será processado por um servidor.
@@ -82,7 +82,7 @@ Formulários em React combinam elementos HTML, eventos e, frequentemente, estado
 ## Para refletir
 
 1. O que caracteriza um campo controlado?
-2. Qual é a função de onSubmit?
+2. Qual é a função de `onSubmit`?
 3. Por que a validação do navegador não substitui a validação no servidor?
 4. Como tornar um formulário mais acessível?
 
@@ -95,7 +95,7 @@ Formulários em React combinam elementos HTML, eventos e, frequentemente, estado
 ## Exemplos adicionais de código
 
 ### Exemplo 1 — Formulário controlado com envio
-~~~jsx
+```jsx
 import { useState } from "react";
 
 function FormularioNome() {
@@ -116,10 +116,10 @@ function FormularioNome() {
     </form>
   );
 }
-~~~
+```
 
 ### Exemplo 2 — Campo de e-mail com validação nativa
-~~~jsx
+```jsx
 function FormularioEmail() {
   return (
     <form onSubmit={(evento) => {
@@ -132,10 +132,10 @@ function FormularioEmail() {
     </form>
   );
 }
-~~~
+```
 
 ### Exemplo 3 — Caixa de seleção controlada
-~~~jsx
+```jsx
 import { useState } from "react";
 
 function Preferencias() {
@@ -153,4 +153,4 @@ function Preferencias() {
     </label>
   );
 }
-~~~
+```

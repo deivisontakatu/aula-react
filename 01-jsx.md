@@ -8,9 +8,9 @@ Compreender o que é JSX, por que ele é utilizado no React e como combina a des
 
 JSX é uma extensão de sintaxe para JavaScript que permite escrever uma estrutura semelhante a HTML dentro do código JavaScript. É muito utilizada para descrever a interface dos componentes React.
 
-~~~jsx
+```jsx
 const titulo = <h1>Olá, React!</h1>;
-~~~
+```
 
 Esse trecho descreve um elemento de interface. Ele não é uma string HTML e não é inserido diretamente no navegador como texto. Durante o processo de compilação, ferramentas transformam JSX em JavaScript que descreve elementos React.
 
@@ -29,29 +29,29 @@ Principais vantagens:
 
 Chaves permitem inserir expressões JavaScript dentro do JSX.
 
-~~~jsx
+```jsx
 const nome = "Marina";
 const saudacao = <h1>Olá, {nome}!</h1>;
-~~~
+```
 
 Também podemos utilizar expressões:
 
-~~~jsx
+```jsx
 const a = 10;
 const b = 5;
 const resultado = <p>Soma: {a + b}</p>;
-~~~
+```
 
-Dentro das chaves, usamos expressões que produzem um valor. Instruções como if e for não são colocadas diretamente dentro de uma expressão JSX; normalmente usamos condições antes do retorno, operador ternário ou métodos de array.
+Dentro das chaves, usamos expressões que produzem um valor. Instruções como `if` e `for` não são colocadas diretamente dentro de uma expressão JSX; normalmente usamos condições antes do retorno, operador ternário ou métodos de array.
 
 ## 4. Diferenças entre JSX e HTML
 
 Embora sejam parecidos, há diferenças importantes:
 
-- Em geral, usamos className em vez de class.
-- Atributos seguem convenções JavaScript, como htmlFor.
-- Elementos sem conteúdo precisam ser fechados, por exemplo <img />.
-- Um componente deve retornar uma estrutura com um elemento raiz ou usar um Fragment.
+- Em geral, usamos `className` em vez de `class`.
+- Atributos seguem convenções JavaScript, como `htmlFor`.
+- Elementos sem conteúdo precisam ser fechados, por exemplo `<img />`.
+- Um componente deve retornar uma estrutura com um elemento raiz ou usar um `Fragment` (`<>...</>`).
 - Valores dinâmicos são inseridos por meio de chaves.
 
 ## 5. JSX e segurança
@@ -60,7 +60,7 @@ O React escapa valores de texto inseridos normalmente no JSX, reduzindo o risco 
 
 ## 6. Exemplo conceitual
 
-~~~jsx
+```jsx
 function Saudacao() {
   const nome = "Lucas";
 
@@ -71,15 +71,15 @@ function Saudacao() {
     </section>
   );
 }
-~~~
+```
 
-A função descreve uma seção com um título personalizado e um parágrafo. A variável nome é utilizada como parte do conteúdo.
+A função descreve uma seção com um título personalizado e um parágrafo. A variável `nome` é utilizada como parte do conteúdo.
 
 ## 7. Erros comuns
 
 - Tratar JSX como uma string HTML.
 - Esquecer de fechar elementos.
-- Usar class em vez de className.
+- Usar `class` em vez de `className`.
 - Colocar instruções completas diretamente entre chaves.
 - Confundir a descrição de um elemento com a inserção imediata dele no DOM.
 
@@ -101,7 +101,7 @@ JSX é uma sintaxe que torna mais expressiva a descrição das interfaces React.
 ## Exemplos adicionais de código
 
 ### Exemplo 1 — Atributos JSX
-~~~jsx
+```jsx
 function LinkDocumentacao() {
   return (
     <a href="https://react.dev" className="link">
@@ -109,20 +109,20 @@ function LinkDocumentacao() {
     </a>
   );
 }
-~~~
+```
 
 ### Exemplo 2 — Expressões e cálculos
-~~~jsx
+```jsx
 function ResumoPedido() {
   const quantidade = 3;
   const preco = 12;
 
   return <p>Total: R$ {quantidade * preco}</p>;
 }
-~~~
+```
 
 ### Exemplo 3 — Fragment
-~~~jsx
+```jsx
 function Perfil() {
   return (
     <>
@@ -131,4 +131,4 @@ function Perfil() {
     </>
   );
 }
-~~~
+```

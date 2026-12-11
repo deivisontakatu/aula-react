@@ -1,30 +1,30 @@
-# Aula 5 — Listas e key
+# Aula 5 — Listas e `key`
 
 ## Objetivos de aprendizagem
 
-Compreender como listas de dados são transformadas em elementos React e explicar a finalidade das chaves (key) durante a reconciliação.
+Compreender como listas de dados são transformadas em elementos React e explicar a finalidade das chaves (`key`) durante a reconciliação.
 
 ## 1. Por que renderizar listas?
 
 Catálogos, listas de tarefas, produtos e resultados de pesquisa são normalmente armazenados como coleções de dados. O React permite transformar essas coleções em elementos de interface de maneira declarativa.
 
-O método JavaScript map() percorre um array e produz um novo array com o resultado de uma função aplicada a cada item.
+O método JavaScript `map()` percorre um array e produz um novo array com o resultado de uma função aplicada a cada item.
 
-~~~jsx
+```jsx
 const conceitos = ["JSX", "Props", "State"];
 
 const itens = conceitos.map((conceito) => (
   <li>{conceito}</li>
 ));
-~~~
+```
 
 O exemplo demonstra a transformação de dados em elementos, mas ainda precisa de chaves estáveis para cada item.
 
-## 2. O que é key?
+## 2. O que é `key`?
 
-key é uma prop especial utilizada pelo React para identificar elementos entre irmãos em uma lista. Ela ajuda o React a reconhecer quais itens foram mantidos, adicionados, removidos ou reordenados.
+`key` é uma prop especial utilizada pelo React para identificar elementos entre irmãos em uma lista. Ela ajuda o React a reconhecer quais itens foram mantidos, adicionados, removidos ou reordenados.
 
-~~~jsx
+```jsx
 const conceitos = [
   { id: "jsx", titulo: "JSX" },
   { id: "props", titulo: "Props" },
@@ -34,7 +34,7 @@ const conceitos = [
 const itens = conceitos.map((conceito) => (
   <li key={conceito.id}>{conceito.titulo}</li>
 ));
-~~~
+```
 
 Nesse caso, cada item possui um identificador que funciona como chave.
 
@@ -50,15 +50,15 @@ Isso pode levar o React a associar estado ou identidade ao item errado. Por esse
 
 Também evite gerar chaves aleatórias a cada renderização: isso faz os itens parecerem novos a cada atualização.
 
-## 5. key não é uma prop comum
+## 5. `key` não é uma prop comum
 
 A chave é utilizada internamente pelo React e não é disponibilizada automaticamente como uma prop comum ao componente filho. Se o componente também precisa do identificador, passe-o separadamente.
 
-~~~jsx
+```jsx
 <CardConceito key={conceito.id} id={conceito.id} titulo={conceito.titulo} />
-~~~
+```
 
-Aqui, key ajuda o React e id é um dado disponível para o componente.
+Aqui, `key` ajuda o React e `id` é um dado disponível para o componente.
 
 ## 6. Listas e estado
 
@@ -66,21 +66,21 @@ Quando uma lista pode mudar, é importante que a estrutura de dados e as chaves 
 
 ## 7. Erros comuns
 
-- Esquecer a key.
+- Esquecer a `key`.
 - Utilizar identificadores duplicados entre irmãos.
 - Usar índices em listas que mudam de ordem.
 - Gerar chaves aleatórias a cada renderização.
-- Esperar acessar key como uma prop comum no componente filho.
+- Esperar acessar `key` como uma prop comum no componente filho.
 
 ## Resumo
 
-map() permite converter dados em elementos React. key oferece uma identidade estável para cada item e ajuda o React a reconciliar corretamente listas que mudam.
+`map()` permite converter dados em elementos React. `key` oferece uma identidade estável para cada item e ajuda o React a reconciliar corretamente listas que mudam.
 
 ## Para refletir
 
-1. Qual é a finalidade da key?
+1. Qual é a finalidade da `key`?
 2. Por que um índice pode ser uma chave inadequada?
-3. Por que key não substitui uma prop id?
+3. Por que `key` não substitui uma prop `id`?
 4. Como chaves estáveis ajudam quando itens são reordenados?
 
 ## Referências
@@ -91,20 +91,20 @@ map() permite converter dados em elementos React. key oferece uma identidade est
 ## Exemplos adicionais de código
 
 ### Exemplo 1 — Lista de nomes
-~~~jsx
-const alunos = ["Ana", "Bruno", "Caio"];
+```jsx
+const estudantes = ["Ana", "Bruno", "Caio"];
 
-function ListaAlunos() {
+function ListaEstudantes() {
   return (
     <ul>
-      {alunos.map((aluno) => <li key={aluno}>{aluno}</li>)}
+      {estudantes.map((estudante) => <li key={estudante}>{estudante}</li>)}
     </ul>
   );
 }
-~~~
+```
 
 ### Exemplo 2 — Lista de objetos
-~~~jsx
+```jsx
 const aulas = [
   { id: 1, titulo: "JSX" },
   { id: 2, titulo: "Componentes" },
@@ -120,10 +120,10 @@ function ListaAulas() {
     </ul>
   );
 }
-~~~
+```
 
 ### Exemplo 3 — Lista filtrada
-~~~jsx
+```jsx
 const conceitos = ["JSX", "Props", "State", "Hooks"];
 
 function ConceitosBasicos() {
@@ -135,4 +135,4 @@ function ConceitosBasicos() {
     </ul>
   );
 }
-~~~
+```

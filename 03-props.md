@@ -10,7 +10,7 @@ Props, abreviação de properties, são entradas recebidas por um componente Rea
 
 Considere um card de conceito: todos os cards podem ter a mesma estrutura visual, mas cada um precisa de título e descrição diferentes. As props permitem fornecer esses valores.
 
-~~~jsx
+```jsx
 function CardConceito({ titulo, descricao }) {
   return (
     <article>
@@ -19,14 +19,14 @@ function CardConceito({ titulo, descricao }) {
     </article>
   );
 }
-~~~
+```
 
 Ao utilizar esse componente, diferentes valores podem ser informados:
 
-~~~jsx
+```jsx
 <CardConceito titulo="JSX" descricao="Sintaxe para descrever interfaces." />
 <CardConceito titulo="Props" descricao="Entradas recebidas por componentes." />
-~~~
+```
 
 A estrutura é a mesma; os dados mudam.
 
@@ -46,17 +46,17 @@ Essa regra torna o fluxo de dados mais previsível e facilita descobrir onde uma
 
 Props podem transportar diferentes tipos de valores, incluindo strings, números, booleanos, arrays, objetos, funções e outros elementos React.
 
-~~~jsx
+```jsx
 <Botao destaque={true} quantidade={3} />
-~~~
+```
 
 Expressões JavaScript são passadas entre chaves. Strings podem ser informadas com aspas.
 
-## 5. A prop children
+## 5. A prop `children`
 
-A prop children representa o conteúdo colocado entre a abertura e o fechamento de um componente.
+A prop `children` representa o conteúdo colocado entre a abertura e o fechamento de um componente.
 
-~~~jsx
+```jsx
 function Painel({ children }) {
   return <section className="painel">{children}</section>;
 }
@@ -64,7 +64,7 @@ function Painel({ children }) {
 <Painel>
   <p>Conteúdo apresentado dentro do painel.</p>
 </Painel>
-~~~
+```
 
 Esse padrão é útil para criar layouts, painéis, modais e contêineres reutilizáveis.
 
@@ -73,7 +73,7 @@ Esse padrão é útil para criar layouts, painéis, modais e contêineres reutil
 | Props | Estado |
 |---|---|
 | São recebidas de um componente pai. | É mantido pelo componente ou por uma estrutura de estado. |
-| São tratadas como somente leitura pelo componente que as recebe. | É atualizado por mecanismos próprios, como useState. |
+| São tratadas como somente leitura pelo componente que as recebe. | É atualizado por mecanismos próprios, como `useState`. |
 | Configuram o componente. | Representa informação que pode mudar ao longo do tempo. |
 
 Os dois mecanismos podem trabalhar juntos: o pai mantém estado e passa seu valor como prop ao filho.
@@ -83,7 +83,7 @@ Os dois mecanismos podem trabalhar juntos: o pai mantém estado e passa seu valo
 - Tentar alterar diretamente uma prop.
 - Esquecer de passar um valor esperado.
 - Confundir props com variáveis globais.
-- Supor que a prop key de listas estará disponível automaticamente dentro do componente filho.
+- Supor que a prop `key` de listas estará disponível automaticamente dentro do componente filho.
 - Passar muitos dados sem organização clara.
 
 ## Resumo
@@ -104,7 +104,7 @@ Props são o mecanismo básico para configurar componentes e transportar dados d
 ## Exemplos adicionais de código
 
 ### Exemplo 1 — Props com número e booleano
-~~~jsx
+```jsx
 function Progresso({ porcentagem, concluido }) {
   return (
     <p>
@@ -114,21 +114,21 @@ function Progresso({ porcentagem, concluido }) {
 }
 
 // Uso: <Progresso porcentagem={60} concluido={false} />
-~~~
+```
 
 ### Exemplo 2 — Valor padrão
-~~~jsx
+```jsx
 function BotaoAcao({ texto = "Continuar" }) {
   return <button>{texto}</button>;
 }
-~~~
+```
 
 ### Exemplo 3 — Passando um objeto por prop
-~~~jsx
-function PerfilAluno({ aluno }) {
-  return <p>{aluno.nome} — {aluno.curso}</p>;
+```jsx
+function PerfilEstudante({ estudante }) {
+  return <p>{estudante.nome} — {estudante.area}</p>;
 }
 
-const estudante = { nome: "Rafaela", curso: "ADS" };
-// Uso: <PerfilAluno aluno={estudante} />
-~~~
+const estudante = { nome: "Rafaela", area: "Desenvolvimento Web" };
+// Uso: <PerfilEstudante estudante={estudante} />
+```

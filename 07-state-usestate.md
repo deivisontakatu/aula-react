@@ -1,8 +1,8 @@
-# Aula 7 — State e useState
+# Aula 7 — State e `useState`
 
 ## Objetivos de aprendizagem
 
-Entender o conceito de estado, reconhecer quando uma informação deve ser armazenada nele e compreender como o Hook useState participa das atualizações da interface.
+Entender o conceito de estado, reconhecer quando uma informação deve ser armazenada nele e compreender como o Hook `useState` participa das atualizações da interface.
 
 ## 1. O que é estado?
 
@@ -16,11 +16,11 @@ Uma variável local pode armazenar um valor durante a execução de uma função
 
 O estado React permite preservar um valor entre renderizações e informar ao React quando uma atualização é necessária.
 
-## 3. O Hook useState
+## 3. O Hook `useState`
 
-useState permite adicionar estado a um componente funcional. Ele retorna o valor atual e uma função para solicitar sua atualização.
+`useState` permite adicionar estado a um componente funcional. Ele retorna o valor atual e uma função para solicitar sua atualização.
 
-~~~jsx
+```jsx
 import { useState } from "react";
 
 function Contador() {
@@ -35,9 +35,9 @@ function Contador() {
     </section>
   );
 }
-~~~
+```
 
-Nesse exemplo, contador representa o valor usado na renderização atual. setContador solicita a atualização para um novo valor.
+Nesse exemplo, `contador` representa o valor usado na renderização atual. `setContador` solicita a atualização para um novo valor.
 
 ## 4. O que acontece após uma atualização?
 
@@ -53,9 +53,9 @@ A atualização não deve ser entendida como uma mudança imediata da variável 
 
 Quando o próximo valor depende do valor anterior, é comum usar a forma funcional do atualizador:
 
-~~~jsx
+```jsx
 setContador((valorAnterior) => valorAnterior + 1);
-~~~
+```
 
 Essa forma é especialmente útil quando várias atualizações são solicitadas em sequência, porque cada cálculo recebe o valor anterior apropriado da fila de atualizações.
 
@@ -63,12 +63,12 @@ Essa forma é especialmente útil quando várias atualizações são solicitadas
 
 O estado pode armazenar strings, números, booleanos, objetos e arrays. Ao atualizar objetos e arrays, a abordagem usual é criar uma nova estrutura em vez de modificar diretamente a estrutura existente.
 
-~~~jsx
+```jsx
 setPerfil((perfilAtual) => ({
   ...perfilAtual,
-  curso: "Análise e Desenvolvimento de Sistemas"
+  area: "Desenvolvimento Web"
 }));
-~~~
+```
 
 A imutabilidade ajuda o React a identificar mudanças de referência e torna o fluxo de dados mais previsível.
 
@@ -89,7 +89,7 @@ A imutabilidade ajuda o React a identificar mudanças de referência e torna o f
 
 ## Resumo
 
-O estado permite que os componentes mantenham informações ao longo do tempo. useState fornece o valor atual e uma função de atualização, permitindo que a interface responda às interações do usuário.
+O estado permite que os componentes mantenham informações ao longo do tempo. `useState` fornece o valor atual e uma função de atualização, permitindo que a interface responda às interações do usuário.
 
 ## Para refletir
 
@@ -106,7 +106,7 @@ O estado permite que os componentes mantenham informações ao longo do tempo. u
 ## Exemplos adicionais de código
 
 ### Exemplo 1 — Alternar um menu
-~~~jsx
+```jsx
 import { useState } from "react";
 
 function Menu() {
@@ -121,10 +121,10 @@ function Menu() {
     </section>
   );
 }
-~~~
+```
 
 ### Exemplo 2 — Contador com incremento funcional
-~~~jsx
+```jsx
 import { useState } from "react";
 
 function ContadorPassos() {
@@ -136,24 +136,29 @@ function ContadorPassos() {
     </button>
   );
 }
-~~~
+```
 
 ### Exemplo 3 — Atualizar um array sem mutação
-~~~jsx
+```jsx
 import { useState } from "react";
 
 function ListaTarefas() {
-  const [tarefas, setTarefas] = useState(["Estudar JSX"]);
+  const [tarefas, setTarefas] = useState([
+    { id: 1, texto: "Estudar JSX" }
+  ]);
 
   function adicionarTarefa() {
-    setTarefas((atuais) => [...atuais, "Estudar props"]);
+    setTarefas((atuais) => [
+      ...atuais,
+      { id: atuais.length + 1, texto: "Estudar props" }
+    ]);
   }
 
   return (
     <section>
       <button onClick={adicionarTarefa}>Adicionar tarefa</button>
-      <ul>{tarefas.map((tarefa, indice) => <li key={indice}>{tarefa}</li>)}</ul>
+      <ul>{tarefas.map((tarefa) => <li key={tarefa.id}>{tarefa.texto}</li>)}</ul>
     </section>
   );
 }
-~~~
+```

@@ -80,15 +80,15 @@ Virtual DOM é um modelo mental útil para entender como o React trabalha com de
 Os exemplos a seguir ajudam a observar o modelo declarativo. Eles não acessam diretamente o Virtual DOM interno; mostram como a interface é descrita a partir dos dados.
 
 ### Exemplo 1 — Interface derivada de uma variável
-~~~jsx
+```jsx
 function TituloCurso() {
   const curso = "React para iniciantes";
   return <h1>{curso}</h1>;
 }
-~~~
+```
 
 ### Exemplo 2 — Descrição da interface baseada em props
-~~~jsx
+```jsx
 function Mensagem({ texto }) {
   return <p>{texto}</p>;
 }
@@ -96,10 +96,10 @@ function Mensagem({ texto }) {
 // Valores diferentes produzem descrições diferentes:
 // <Mensagem texto="Carregando..." />
 // <Mensagem texto="Dados carregados." />
-~~~
+```
 
 ### Exemplo 3 — Mudança solicitada por estado
-~~~jsx
+```jsx
 import { useState } from "react";
 
 function Alternador() {
@@ -111,4 +111,4 @@ function Alternador() {
     </button>
   );
 }
-~~~
+```
